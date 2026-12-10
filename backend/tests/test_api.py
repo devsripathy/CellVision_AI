@@ -22,6 +22,10 @@ def test_health_and_dataset_catalog():
     ids = [d["id"] for d in ds.json()["datasets"]]
     assert "synthetic_benchmark" in ids
 
+    prev = client.get("/api/v1/datasets/synthetic_benchmark/preview")
+    assert prev.status_code == 200
+    assert prev.json()["preview_image_b64"].startswith("data:image/png;base64,")
+
 
 def test_load_synthetic_session_run_validate_and_exports():
     load_resp = client.post("/api/v1/datasets/load", json={"dataset_id": "synthetic_benchmark", "max_frames": 6})
@@ -30,6 +34,9 @@ def test_load_synthetic_session_run_validate_and_exports():
     sid = body["session_id"]
     assert body["metadata"]["num_frames"] == 6
     assert body["total_detections"] > 0
+    assert "software_version" in body
+    assert "executed_at" in body
+    assert "segmentation_ms" in body["stage_timings_ms"]
 
     # Frame visuals endpoint
     frame_resp = client.get(f"/api/v1/sessions/{sid}/frames/0?colormap=green")

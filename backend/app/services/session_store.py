@@ -30,6 +30,9 @@ from app.utils.image_io import (
 )
 
 
+from datetime import datetime, timezone
+
+
 @dataclass
 class AnalysisSession:
     """Holds an ingested image sequence and its latest computed scientific outputs."""
@@ -45,6 +48,8 @@ class AnalysisSession:
     tracking_output: TrackingOutput = field(default_factory=TrackingOutput)
     quantitative_analysis: dict = field(default_factory=dict)
     last_runtime_ms: float = 0.0
+    stage_timings_ms: dict[str, float] = field(default_factory=dict)
+    executed_at: str = ""
 
 
 class SessionManager:
@@ -114,16 +119,34 @@ class SessionManager:
         seg_results: list[SegmentationResult] = []
         all_detections: list[dict] = []
 
+        pre_ms = 0.0
+        seg_ms = 0.0
+        det_ms = 0.0
+
         for f_idx in range(seq.num_frames):
+            tp0 = time.perf_counter()
             pre_res = preprocess_frame(seq.data[f_idx], session.preproc_params)
+            pre_ms += (time.perf_counter() - tp0) * 1000.0
+
+            ts0 = time.perf_counter()
             seg_res = segment_frame(pre_res.processed, session.seg_params)
+            seg_ms += (time.perf_counter() - ts0) * 1000.0
+
+            td0 = time.perf_counter()
             dets = measure_objects_in_frame(seg_res.label_map, pre_res.raw_gray, f_idx)
+            det_ms += (time.perf_counter() - td0) * 1000.0
+
             pre_results.append(pre_res)
             seg_results.append(seg_res)
             all_detections.extend(dets)
 
+        tt0 = time.perf_counter()
         trk_out = track_objects(all_detections, session.tracking_params)
+        trk_ms = (time.perf_counter() - tt0) * 1000.0
+
+        ta0 = time.perf_counter()
         quant = compute_quantitative_analysis(seq.num_frames, all_detections, trk_out)
+        ana_ms = (time.perf_counter() - ta0) * 1000.0
 
         session.preprocessed_frames = pre_results
         session.segmentation_results = seg_results
@@ -131,6 +154,14 @@ class SessionManager:
         session.tracking_output = trk_out
         session.quantitative_analysis = quant
         session.last_runtime_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+        session.stage_timings_ms = {
+            "preprocessing_ms": round(pre_ms, 2),
+            "segmentation_ms": round(seg_ms, 2),
+            "detection_ms": round(det_ms, 2),
+            "tracking_ms": round(trk_ms, 2),
+            "analysis_ms": round(ana_ms, 2),
+        }
+        session.executed_at = datetime.now(timezone.utc).isoformat()
         return session
 
     def get_frame_visuals(
@@ -157,7 +188,7 @@ class SessionManager:
             tail_length=tail_length,
         )
 
-        # Compute 32-bin intensity histogram of the raw single-channel frame
+        # Compute 24-bin intensity histogram of the raw single-channel frame
         raw_vals = pre_res.raw_gray.ravel()
         counts, edges = np.histogram(raw_vals, bins=24)
         hist = [
@@ -169,6 +200,9 @@ class SessionManager:
         ]
 
         frame_detections = [d for d in session.detections if d["frame"] == frame_index]
+        seg_area_px = int(np.sum(seg_res.binary_mask))
+        total_px = int(seg_res.binary_mask.size)
+        seg_area_pct = round((seg_area_px / max(1, total_px)) * 100.0, 3)
 
         return {
             "frame": frame_index,
@@ -184,6 +218,8 @@ class SessionManager:
             "segmentation_summary": {
                 "method": seg_res.method,
                 "num_objects": seg_res.num_objects,
+                "segmented_area_px": seg_area_px,
+                "segmented_area_pct": seg_area_pct,
                 "threshold_value": round(seg_res.threshold_value, 4)
                 if seg_res.threshold_value is not None
                 else None,

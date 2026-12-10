@@ -1,179 +1,266 @@
 import React from "react";
-import { Activity, AlertTriangle, CheckCircle2, Cpu, Database, Layers, Microscope } from "lucide-react";
-import type { AnalysisSessionData } from "../../types/cellvision";
+import { Activity, AlertTriangle, ArrowRight, CheckCircle2, Cpu, Database, Layers, Microscope } from "lucide-react";
+import type { AnalysisSessionData, ExperimentMode } from "../../types/cellvision";
+import { ReproducibilityCard } from "../UI/ReproducibilityCard";
+import { TermTooltip } from "../UI/TermTooltip";
 
 interface OverviewSectionProps {
   session: AnalysisSessionData;
+  mode: ExperimentMode;
   onNavigate: (tab: string) => void;
 }
 
-export const OverviewSection: React.FC<OverviewSectionProps> = ({ session, onNavigate }) => {
+export const OverviewSection: React.FC<OverviewSectionProps> = ({ session, mode, onNavigate }) => {
   const { metadata, analysis, runtime_ms } = session;
   const { summary, units } = analysis;
 
   return (
     <div className="space-y-6">
-      {/* Research Framing Banner */}
-      <div className="rounded-xl border border-cyan-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/30 p-5">
+      {/* Editorial Research Framing Header */}
+      <div className="sci-panel p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 border border-cyan-500/30 px-3 py-1 text-xs font-medium text-cyan-300 mb-3">
+          <div className="max-w-3xl space-y-2.5">
+            <div
+              className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium border"
+              style={{
+                backgroundColor: "var(--accent-soft)",
+                borderColor: "var(--accent-border)",
+                color: "var(--accent-text)",
+              }}
+            >
               <Microscope className="h-3.5 w-3.5" />
-              Computational Microscopy Research Prototype
+              Computational Microscopy Workbench · {mode === "guided" ? "Guided Learning Mode" : "Advanced Research Mode"}
             </div>
-            <h2 className="text-xl font-bold text-white">
-              CellVision AI — Automated Fluorescence Object Segmentation, Tracking &amp; Dynamics
+            <h2 className="font-serif-research text-2xl font-semibold tracking-tight" style={{ color: "var(--text-primary)" }}>
+              CellVision AI — Automated Fluorescence Object Segmentation, Tracking &amp; Quantitative Dynamics
             </h2>
-            <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-              <span className="font-semibold text-cyan-300">Research Question:</span>{" "}
+            <p className="text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+              <span className="font-semibold" style={{ color: "var(--text-primary)" }}>Core Scientific Question:</span>{" "}
               <em>
-                &ldquo;Can computational image-processing and computer-vision techniques automatically
-                identify, track and quantify fluorescent structures in time-lapse microscopy images?&rdquo;
+                &ldquo;How reliably can classical computational microscopy algorithms identify, segment, track, and quantify
+                dynamic fluorescent structures across time-lapse stacks without overfitting or distorting raw photometry?&rdquo;
               </em>
             </p>
           </div>
-          <div className="rounded-lg border border-slate-700 bg-slate-950/80 px-3.5 py-2.5 text-xs">
-            <div className="text-slate-400">Active Session</div>
-            <div className="font-mono text-cyan-300 font-semibold mt-0.5">{session.session_id}</div>
-            <div className="text-slate-400 mt-1">
-              Pipeline Runtime: <span className="font-mono text-emerald-300">{runtime_ms.toFixed(1)} ms</span>
+
+          <div className="sci-panel-muted px-4 py-3 text-xs min-w-[210px] space-y-1">
+            <div style={{ color: "var(--text-muted)" }}>Active Session</div>
+            <div className="font-mono font-semibold" style={{ color: "var(--accent-text)" }}>
+              {session.session_id}
+            </div>
+            <div style={{ color: "var(--text-secondary)" }}>
+              Runtime: <span className="font-mono font-medium" style={{ color: "var(--text-primary)" }}>{runtime_ms.toFixed(1)} ms</span>
+            </div>
+            <div className="font-mono text-[11px]" style={{ color: "var(--text-muted)" }}>
+              Units: {units.spatial} · {units.temporal}
             </div>
           </div>
         </div>
 
         {/* Scientific Integrity Notice */}
-        <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200">
-          <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+        <div
+          className="flex items-start gap-2.5 rounded-lg border px-3.5 py-2.5 text-xs"
+          style={{
+            backgroundColor: "var(--status-warning-bg)",
+            borderColor: "var(--status-warning-border)",
+            color: "var(--status-warning-text)",
+          }}
+        >
+          <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
           <div>
-            <strong>Scientific Integrity Notice:</strong>{" "}
+            <strong>Scientific Boundary &amp; Data Provenance:</strong>{" "}
             {metadata.is_synthetic
-              ? "The active dataset is a computational/synthetic fluorescence benchmark used for algorithm verification — not wet-lab biological experimental data."
-              : "The active dataset is a public microscopy benchmark or user-supplied image stack. CellVision AI is an educational research prototype, not a clinical or diagnostic tool."}
-            {" "}Spatial units: <span className="font-mono font-semibold">{units.spatial}</span> · Temporal units:{" "}
-            <span className="font-mono font-semibold">{units.temporal}</span>.
+              ? "The active stack is a synthetic/simulated fluorescence benchmark designed for reproducible algorithm verification — not wet-lab biological tissue."
+              : "The active stack is a public Cell Tracking Challenge or user-supplied microscopy sequence. CellVision AI is a transparent research & teaching instrument, not a clinical diagnostic device."}
+            {" "}All intensity descriptors are measured on un-stretched single-channel raw pixels rather than display LUTs.
           </div>
         </div>
       </div>
 
-      {/* Live Session KPIs */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <div className="text-xs text-slate-400 flex items-center gap-1.5">
-            <Database className="h-3.5 w-3.5 text-cyan-400" />
-            Frames &amp; Resolution
+      {/* Live Session Metrics */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="sci-panel p-4">
+          <div className="text-xs flex items-center gap-1.5" style={{ color: "var(--text-secondary)" }}>
+            <Database className="h-3.5 w-3.5" style={{ color: "var(--accent-primary)" }} />
+            Frames &amp; Geometry
           </div>
-          <div className="mt-2 font-mono text-xl font-bold text-white">
-            {metadata.num_frames} <span className="text-xs font-normal text-slate-400">frames</span>
+          <div className="mt-2 font-mono text-2xl font-semibold" style={{ color: "var(--text-primary)" }}>
+            {metadata.num_frames} <span className="text-xs font-normal" style={{ color: "var(--text-muted)" }}>frames</span>
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
-            {metadata.width} × {metadata.height} px ({metadata.dtype})
+          <div className="mt-1 font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+            {metadata.width} × {metadata.height} px · {metadata.dtype}
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <div className="text-xs text-slate-400 flex items-center gap-1.5">
-            <Layers className="h-3.5 w-3.5 text-emerald-400" />
+        <div className="sci-panel p-4">
+          <div className="text-xs flex items-center gap-1.5" style={{ color: "var(--text-secondary)" }}>
+            <Layers className="h-3.5 w-3.5" style={{ color: "var(--accent-primary)" }} />
             Detected Objects
           </div>
-          <div className="mt-2 font-mono text-xl font-bold text-white">
+          <div className="mt-2 font-mono text-2xl font-semibold" style={{ color: "var(--text-primary)" }}>
             {summary.total_detections}
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
-            {summary.mean_objects_per_frame.toFixed(1)} obj/frame · {summary.mean_object_area_px.toFixed(1)} px² avg
+          <div className="mt-1 font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+            {summary.mean_objects_per_frame.toFixed(1)} obj/frame · {summary.mean_object_area_px.toFixed(1)} px² mean area
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <div className="text-xs text-slate-400 flex items-center gap-1.5">
-            <Activity className="h-3.5 w-3.5 text-purple-400" />
+        <div className="sci-panel p-4">
+          <div className="text-xs flex items-center gap-1.5" style={{ color: "var(--text-secondary)" }}>
+            <Activity className="h-3.5 w-3.5" style={{ color: "var(--accent-primary)" }} />
             Linked Trajectories
           </div>
-          <div className="mt-2 font-mono text-xl font-bold text-white">
-            {summary.total_tracks} <span className="text-xs font-normal text-slate-400">tracks</span>
+          <div className="mt-2 font-mono text-2xl font-semibold" style={{ color: "var(--text-primary)" }}>
+            {summary.total_tracks} <span className="text-xs font-normal" style={{ color: "var(--text-muted)" }}>tracks</span>
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
-            {summary.mean_track_speed_px_per_frame.toFixed(2)} px/frame · {summary.gap_events_bridged} gaps bridged
+          <div className="mt-1 font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+            {summary.mean_track_speed_px_per_frame.toFixed(2)} {units.speed} · {summary.gap_events_bridged} gaps bridged
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
-          <div className="text-xs text-slate-400 flex items-center gap-1.5">
-            <Cpu className="h-3.5 w-3.5 text-amber-400" />
-            Mean Raw Intensity
+        <div className="sci-panel p-4">
+          <div className="text-xs flex items-center gap-1.5" style={{ color: "var(--text-secondary)" }}>
+            <Cpu className="h-3.5 w-3.5" style={{ color: "var(--accent-primary)" }} />
+            <TermTooltip
+              term="Raw Mean Signal"
+              explanation="Average pixel intensity measured strictly on the unmodified raw image channel inside segmented foreground masks."
+            />
           </div>
-          <div className="mt-2 font-mono text-xl font-bold text-white">
+          <div className="mt-2 font-mono text-2xl font-semibold" style={{ color: "var(--text-primary)" }}>
             {summary.mean_fluorescence_intensity.toFixed(1)}
           </div>
-          <div className="mt-1 font-mono text-xs text-slate-400">
-            GT Masks: {metadata.has_ground_truth_masks ? "Available" : "Unavailable"}
+          <div className="mt-1 font-mono text-xs" style={{ color: "var(--text-secondary)" }}>
+            GT Masks: {metadata.has_ground_truth_masks ? "Attached" : "Unavailable"}
           </div>
         </div>
       </div>
 
-      {/* Pipeline Workflow Architecture */}
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
-        <h3 className="text-sm font-semibold text-slate-100 mb-3">
-          Modular Scientific Pipeline (Click any stage to inspect)
-        </h3>
+      {/* Modular Scientific Workflow */}
+      <div className="sci-panel p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-semibold" style={{ color: "var(--text-primary)" }}>
+              Workbench Pipeline Stages
+            </h3>
+            <p className="text-xs mt-0.5" style={{ color: "var(--text-secondary)" }}>
+              Step through data inspection, signal preprocessing, segmentation, object tracking, and formal validation.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate("datasets")}
+            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium text-white transition"
+            style={{ backgroundColor: "var(--accent-primary)" }}
+          >
+            Inspect Dataset Catalog
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
             {
               tab: "datasets",
-              title: "Module A: Image Ingestion",
-              desc: `${metadata.axis_interpretation}`,
-              status: "Validated",
+              step: "Stage 1 · Workspace",
+              title: "Dataset Explorer & Preview",
+              desc: `${metadata.source_name} (${metadata.axis_interpretation})`,
+              status: "Loaded",
+            },
+            {
+              tab: "viewer",
+              step: "Stage 2 · Workspace",
+              title: "Image Viewer & Histogram",
+              desc: `${metadata.num_frames} frames · LUT & noise diagnostics`,
+              status: "Ready",
             },
             {
               tab: "preprocessing",
-              title: "Module B: Preprocessing & Denoising",
+              step: "Stage 3 · Analysis",
+              title: "Preprocessing Playground",
               desc: `BG: ${session.config.preprocessing.background_method} · σ=${session.config.preprocessing.gaussian_sigma} · Norm: ${session.config.preprocessing.normalization}`,
               status: "Active",
             },
             {
               tab: "segmentation",
-              title: "Module C: Segmentation",
+              step: "Stage 4 · Analysis",
+              title: "Segmentation Playground",
               desc: `Method: ${session.config.segmentation.method} · Min area: ${session.config.segmentation.min_object_area} px²`,
               status: "Active",
             },
             {
               tab: "detections",
-              title: "Module D: Object Measurement",
-              desc: `${summary.total_detections} objects quantified on un-stretched raw frames`,
+              step: "Stage 5 · Analysis",
+              title: "Object Detection & Descriptors",
+              desc: `${summary.total_detections} objects quantified on raw signal`,
               status: "CSV Ready",
             },
             {
               tab: "tracking",
-              title: "Module E: Multi-Frame Tracking",
-              desc: `Engine: ${session.config.tracking.method} · Search: ${session.config.tracking.search_range_px} px · Memory: ${session.config.tracking.memory_frames}`,
+              step: "Stage 6 · Analysis",
+              title: "Tracking & Quantitative Analysis",
+              desc: `${session.config.tracking.method} · ${summary.total_tracks} linked tracks`,
               status: `${summary.total_tracks} Tracks`,
             },
             {
               tab: "validation",
-              title: "Module F & Research Validation",
-              desc: metadata.has_ground_truth_masks
-                ? "Ground truth attached — run IoU/Dice/F1/MOTA benchmark"
-                : "No ground truth attached — runtime & comparative stability metrics",
-              status: metadata.has_ground_truth_masks ? "GT Ready" : "No GT",
+              step: "Stage 7 · Research",
+              title: "CTC Validation & Audits",
+              desc: "Frame-level TP/FP/FN mask verification + official py-ctcmetrics (DET, SEG, TRA)",
+              status: metadata.has_ground_truth_masks ? "GT Ready" : "Verify CTC",
+            },
+            {
+              tab: "benchmarks",
+              step: "Stage 8 · Research",
+              title: "Multi-Method Benchmark Comparison",
+              desc: "Compare Global Otsu, Adaptive, and Watershed across IoU, Dice, F1, MOTA & speed",
+              status: "Compare",
+            },
+            {
+              tab: "learning",
+              step: "Stage 9 · Research",
+              title: "Methodology & Learning Resources",
+              desc: "Interactive equations, failure cases & live diagrams for 11 microscopy concepts",
+              status: "11 Topics",
             },
           ].map((card) => (
             <button
               key={card.tab}
               type="button"
               onClick={() => onNavigate(card.tab)}
-              className="text-left rounded-lg border border-slate-800 bg-slate-950/70 p-3.5 hover:border-cyan-500/50 hover:bg-slate-900 transition"
+              className="text-left rounded-lg border p-3.5 transition hover:border-[var(--accent-primary)]"
+              style={{
+                backgroundColor: "var(--bg-surface-alt)",
+                borderColor: "var(--border-subtle)",
+              }}
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-semibold text-cyan-300">{card.title}</span>
-                <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                <span className="text-[10px] font-mono uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+                  {card.step}
+                </span>
+                <span
+                  className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[10px] font-medium border"
+                  style={{
+                    backgroundColor: "var(--status-success-bg)",
+                    borderColor: "var(--status-success-border)",
+                    color: "var(--status-success-text)",
+                  }}
+                >
                   <CheckCircle2 className="h-3 w-3" />
                   {card.status}
                 </span>
               </div>
-              <p className="mt-1.5 text-xs text-slate-400 leading-relaxed">{card.desc}</p>
+              <div className="mt-1 text-xs font-semibold" style={{ color: "var(--text-primary)" }}>
+                {card.title}
+              </div>
+              <p className="mt-1 text-xs leading-relaxed" style={{ color: "var(--text-secondary)" }}>
+                {card.desc}
+              </p>
             </button>
           ))}
         </div>
       </div>
+
+      <ReproducibilityCard session={session} compact />
     </div>
   );
 };

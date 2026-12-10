@@ -1,16 +1,34 @@
+export type ExperimentMode = "guided" | "advanced";
+
+export type ThemeMode = "light" | "dark";
+
 export interface DatasetCatalogItem {
   id: string;
   name: string;
   category: string;
+  dataset_kind?: "built_in_synthetic" | "public_real" | "public_simulated";
+  organism_sample?: string;
   modality: string;
   is_synthetic: boolean;
   available_locally: boolean;
   num_frames: number | null;
   dimensions: string;
+  bit_depth?: string;
+  pixel_size_um?: number | null;
+  frame_interval_s?: number | null;
   ground_truth: string;
   source: string;
+  citation?: string;
   license: string;
 }
+
+export interface DatasetPreviewResponse {
+  dataset_id: string;
+  preview_image_b64: string;
+  metadata: DatasetMetadata;
+  catalog_info: DatasetCatalogItem | null;
+}
+
 
 export interface PreprocessingConfig {
   channel_index: number;
@@ -183,8 +201,18 @@ export interface QuantitativeAnalysis {
   msd_curve: MsdPoint[];
 }
 
+export interface StageTimingsMs {
+  preprocessing_ms: number;
+  segmentation_ms: number;
+  detection_ms: number;
+  tracking_ms: number;
+  analysis_ms: number;
+}
+
 export interface AnalysisSessionData {
   session_id: string;
+  software_version?: string;
+  executed_at?: string;
   metadata: DatasetMetadata;
   config: {
     preprocessing: PreprocessingConfig;
@@ -192,6 +220,7 @@ export interface AnalysisSessionData {
     tracking: TrackingConfig;
   };
   runtime_ms: number;
+  stage_timings_ms?: StageTimingsMs;
   total_detections: number;
   track_summaries: TrackSummaryRecord[];
   track_points: TrackPointRecord[];
@@ -223,6 +252,8 @@ export interface FrameVisuals {
     method: string;
     num_objects: number;
     threshold_value: number | null;
+    segmented_area_px?: number;
+    segmented_area_pct?: number;
   };
   intensity_histogram: { bin: string; count: number }[];
   frame_detections: DetectionRecord[];

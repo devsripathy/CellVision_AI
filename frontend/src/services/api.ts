@@ -33,6 +33,13 @@ export async function fetchDatasetCatalog(): Promise<DatasetCatalogItem[]> {
   return data.datasets;
 }
 
+export async function previewCatalogDataset(
+  datasetId: string
+): Promise<import("../types/cellvision").DatasetPreviewResponse> {
+  const res = await fetch(`${API_BASE}/datasets/${datasetId}/preview`);
+  return parseJson<import("../types/cellvision").DatasetPreviewResponse>(res);
+}
+
 export async function loadCatalogDataset(
   datasetId: string,
   maxFrames?: number

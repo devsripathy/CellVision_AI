@@ -175,13 +175,19 @@ def list_available_datasets() -> list[dict[str, Any]]:
             "id": "synthetic_benchmark",
             "name": "Synthetic Fluorescence Time-Lapse (20 frames, 256x256)",
             "category": "Synthetic Computational Benchmark",
+            "dataset_kind": "built_in_synthetic",
+            "organism_sample": "Simulated fluorescent vesicles / nuclei (12 PSF objects)",
             "modality": "Simulated 16-bit Fluorescence",
             "is_synthetic": True,
             "available_locally": True,
             "num_frames": 20,
             "dimensions": "256 x 256 (16-bit)",
+            "bit_depth": "16-bit unsigned (uint16)",
+            "pixel_size_um": None,
+            "frame_interval_s": None,
             "ground_truth": "Exact analytical segmentation masks & trajectories",
             "source": "CellVision AI deterministic generator (seed=42)",
+            "citation": "CellVision AI Synthetic Benchmark Suite (MIT License)",
             "license": "MIT License",
         }
     ]
@@ -194,10 +200,13 @@ def list_available_datasets() -> list[dict[str, Any]]:
             "gt_folder": ext_dir / "ctc" / "Fluo-N2DH-GOWT1" / "01_GT",
             "st_folder": ext_dir / "ctc" / "Fluo-N2DH-GOWT1" / "01_ST",
             "name": "CTC Fluo-N2DH-GOWT1 (Seq 01 — Real GFP Mouse Stem Cells)",
+            "dataset_kind": "public_real",
+            "organism_sample": "Mus musculus GFP-GOWT1 embryonic stem cells",
             "modality": "Confocal Fluorescence (Leica TCS SP5, 63x/1.4 oil)",
             "pixel_size_um": 0.240,
             "frame_interval_s": 300.0,
-            "source": "Cell Tracking Challenge / Dr. E. Bartova (IBP Brno, PLoS ONE 2011)",
+            "source": "Cell Tracking Challenge / Dr. E. Bartova (IBP Brno)",
+            "citation": "Bartova et al., PLoS ONE 2011 (10.1371/journal.pone.0027281); Maska et al., Nature Methods 2023",
             "license": "CTC Conditions of Use (local benchmark only; not mirrored to GitHub)",
         },
         {
@@ -206,10 +215,13 @@ def list_available_datasets() -> list[dict[str, Any]]:
             "gt_folder": ext_dir / "ctc" / "Fluo-N2DH-SIM+" / "01_GT",
             "st_folder": None,
             "name": "CTC Fluo-N2DH-SIM+ (Seq 01 — Simulated Hoechst HL60 Nuclei)",
+            "dataset_kind": "public_simulated",
+            "organism_sample": "Simulated human HL60 leukemia cell nuclei (Hoechst stain)",
             "modality": "Simulated Fluorescence (MitoGen / Zeiss Axiovert 100S, 40x/1.3)",
             "pixel_size_um": 0.125,
             "frame_interval_s": 1740.0,
-            "source": "Cell Tracking Challenge / Svoboda & Ulman (IEEE TMI 2017)",
+            "source": "Cell Tracking Challenge / Svoboda & Ulman (CBIA, Masaryk University)",
+            "citation": "Svoboda & Ulman, IEEE TMI 2017 (10.1109/TMI.2016.2606545)",
             "license": "CTC Conditions of Use (local benchmark only; not mirrored to GitHub)",
         },
     ]
@@ -219,21 +231,29 @@ def list_available_datasets() -> list[dict[str, Any]]:
         tifs = sorted(folder.glob("t*.tif")) if folder.exists() else []
         available = len(tifs) > 0
         dims = "Download via scripts/download_datasets.py"
+        bit_depth = "8-bit / 16-bit TIFF"
         if available:
             sample = tifffile.imread(str(tifs[0]))
             dims = f"{sample.shape[1]} x {sample.shape[0]} ({sample.dtype})"
+            bit_depth = f"{sample.dtype.itemsize * 8}-bit ({sample.dtype})"
         catalog.append(
             {
                 "id": item["id"],
                 "name": item["name"],
                 "category": "Public Benchmark (Cell Tracking Challenge)",
+                "dataset_kind": item["dataset_kind"],
+                "organism_sample": item["organism_sample"],
                 "modality": item["modality"],
                 "is_synthetic": "SIM+" in item["id"],
                 "available_locally": available,
                 "num_frames": len(tifs) if available else None,
                 "dimensions": dims,
+                "bit_depth": bit_depth,
+                "pixel_size_um": item["pixel_size_um"],
+                "frame_interval_s": item["frame_interval_s"],
                 "ground_truth": "CTC Reference SEG + TRA masks" if available else "Available upon download",
                 "source": item["source"],
+                "citation": item["citation"],
                 "license": item["license"],
             }
         )
@@ -245,18 +265,39 @@ def list_available_datasets() -> list[dict[str, Any]]:
             "id": "bbbc039_sample",
             "name": "BBBC039v1 U2OS Hoechst Nuclei (First 12 FOVs Stack)",
             "category": "Public Benchmark (Broad Bioimage Benchmark Collection)",
+            "dataset_kind": "public_real",
+            "organism_sample": "Homo sapiens U2OS osteosarcoma nuclei (Hoechst 33342)",
             "modality": "Widefield Fluorescence (Hoechst DNA channel, 16-bit)",
             "is_synthetic": False,
             "available_locally": len(bbbc_tifs) > 0,
             "num_frames": min(12, len(bbbc_tifs)) if bbbc_tifs else None,
             "dimensions": "520 x 696 (16-bit)" if bbbc_tifs else "Download via scripts/download_datasets.py",
+            "bit_depth": "16-bit unsigned (uint16)",
+            "pixel_size_um": None,
+            "frame_interval_s": None,
             "ground_truth": "Manual instance segmentation masks (Caicedo et al. 2018)",
             "source": "Broad Bioimage Benchmark Collection (BBBC039v1)",
+            "citation": "Ljosa et al., Nature Methods 2012 (10.1038/nmeth.2083)",
             "license": "CC0 1.0 Public Domain",
         }
     )
 
     return catalog
+
+
+def preview_catalog_dataset(dataset_id: str) -> dict[str, Any]:
+    """Load only frame 0 for quick dataset inspection before running full pipeline."""
+    from app.utils.image_io import gray_to_png_base64
+
+    seq = load_catalog_dataset(dataset_id, max_frames=1)
+    frame0 = seq.get_frame(0, 0)
+    catalog_entry = next((c for c in list_available_datasets() if c["id"] == dataset_id), None)
+    return {
+        "dataset_id": dataset_id,
+        "preview_image_b64": gray_to_png_base64(frame0, colormap="gray"),
+        "metadata": seq.summary_metadata(),
+        "catalog_info": catalog_entry,
+    }
 
 
 def load_catalog_dataset(dataset_id: str, max_frames: int | None = None) -> ImageSequenceData:

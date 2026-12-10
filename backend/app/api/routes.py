@@ -28,7 +28,11 @@ from app.services.ctc_validation import (
     list_ctc_verification_targets,
     verify_ctc_frame,
 )
-from app.services.dataset_catalog import list_available_datasets, load_catalog_dataset
+from app.services.dataset_catalog import (
+    list_available_datasets,
+    load_catalog_dataset,
+    preview_catalog_dataset,
+)
 from app.services.ingestion import ingest_files
 from app.services.preprocessing import PreprocessingParams
 from app.services.segmentation import SegmentationParams
@@ -42,6 +46,8 @@ router = APIRouter()
 def _serialize_session(session: AnalysisSession) -> dict:
     return {
         "session_id": session.session_id,
+        "software_version": settings.app_version,
+        "executed_at": session.executed_at,
         "metadata": session.sequence.summary_metadata(),
         "config": {
             "preprocessing": asdict(session.preproc_params),
@@ -49,6 +55,7 @@ def _serialize_session(session: AnalysisSession) -> dict:
             "tracking": asdict(session.tracking_params),
         },
         "runtime_ms": session.last_runtime_ms,
+        "stage_timings_ms": session.stage_timings_ms,
         "total_detections": len(session.detections),
         "track_summaries": session.tracking_output.track_summaries,
         "track_points": session.tracking_output.track_points,
@@ -68,6 +75,16 @@ def health_check() -> dict:
 @router.get("/datasets")
 def get_datasets() -> dict:
     return {"datasets": list_available_datasets()}
+
+
+@router.get("/datasets/{dataset_id}/preview")
+def preview_dataset(dataset_id: str) -> dict:
+    try:
+        return preview_catalog_dataset(dataset_id)
+    except DatasetNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ImageIngestionError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @router.post("/datasets/load")
