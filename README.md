@@ -24,15 +24,18 @@ Quantitative optical microscopy—spanning confocal, spinning-disk super-resolut
 
 ```
 +-----------------------------------------------------------------------------+
-|                    Frontend Research Workbench (React + TS)                 |
-|  1. Overview | 2. Explorer | 3. Raw Viewer | 4. Preprocessing Comparison    |
-|  5. Segmentation | 6. Detection Table | 7. Tracking | 8. Plots | 9. Export  |
+|            Scientific Workbench (React + TS · Light/Dark · Guided/Adv)      |
+|  A. Workspace : Overview · Dataset Explorer (Frame-0 Preview) · Image Viewer|
+|  B. Analysis  : Preprocessing · 4-Panel Segmentation · Detection · Tracking |
+|                 Quantitative Analysis (6 Plots + Data Inspector)            |
+|  C. Research  : Validation (CTC TP/FP/FN + py-ctcmetrics) · Benchmarks      |
+|                 Export Results · Methodology & Learning Resources           |
 +--------------------------------------+--------------------------------------+
-                                       | REST JSON + Base64 PNG + CSV/JSON
+                                       | REST JSON + Base64 PNG + CSV/JSON/ZIP
                                        v
 +-----------------------------------------------------------------------------+
 |                         FastAPI Transport Layer (/api/v1)                   |
-|   Upload Validation · Session Lifecycle · Frame Rendering · CSV/JSON Export |
+|  Dataset Preview · Session Lifecycle · Frame Rendering · CTC Audit · Export |
 +--------------------------------------+--------------------------------------+
                                        |
                                        v
@@ -160,17 +163,19 @@ Computed via `CellTrackingChallenge/py-ctcmetrics` (`ctc_metrics.evaluate_sequen
 
 ---
 
-## 7. Dashboard Screenshots
+## 7. Workbench Screenshots
 
-| Overview | Synchronized Preprocessing Comparison |
+| Overview (Light Workbench Theme) | Overview (Dark Theme Toggle) |
 | :---: | :---: |
-| ![Overview](docs/screenshots/01_overview.png) | ![Preprocessing](docs/screenshots/02_preprocessing.png) |
-| **Segmentation Visualisation** | **Tracking Visualisation** |
-| ![Segmentation](docs/screenshots/03_segmentation.png) | ![Tracking](docs/screenshots/04_tracking.png) |
-| **Movement Analysis Plots** | **Validation & Export Centre** |
-| ![Movement Analysis](docs/screenshots/05_movement_analysis.png) | ![Validation & Export](docs/screenshots/06_validation_export.png) |
-| **Independent CTC Frame Audit (TP/FP/FN + Official Metrics)** | |
-| ![Independent CTC Audit](docs/screenshots/07_ctc_independent_audit.png) | |
+| ![Overview Light](docs/screenshots/01_overview.png) | ![Overview Dark](docs/screenshots/01b_overview_dark.png) |
+| **Dataset Explorer & Frame-0 Preview** | **Synchronized Preprocessing Playground** |
+| ![Dataset Explorer](docs/screenshots/02_dataset_explorer.png) | ![Preprocessing](docs/screenshots/03_preprocessing.png) |
+| **4-Panel Segmentation Playground** | **Object Detection & Bounding-Box Highlight** |
+| ![Segmentation](docs/screenshots/04_segmentation.png) | ![Object Detection](docs/screenshots/05_object_detection.png) |
+| **Interactive Trajectory Highlighting** | **Quantitative Analysis (6 Calibrated Plots)** |
+| ![Tracking](docs/screenshots/06_tracking.png) | ![Quantitative Analysis](docs/screenshots/07_quantitative_analysis.png) |
+| **Independent CTC Frame Audit (TP / FP / FN & Official Metrics)** | |
+| ![CTC Validation Audit](docs/screenshots/08_ctc_validation.png) | |
 
 ---
 
