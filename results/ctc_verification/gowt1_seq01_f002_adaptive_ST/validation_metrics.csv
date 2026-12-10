@@ -1,0 +1,2 @@
+dataset,sequence,frame_index,annotation_tier,method,tp_px,fp_px,fn_px,tn_px,total_px,gt_foreground_px,pred_foreground_px,iou,dice,precision,recall,pixel_accuracy,object_precision,object_recall,object_f1,mean_matched_iou,gt_count,pred_count,matched_count
+Fluo-N2DH-GOWT1,01,2,ST,adaptive,51751,94,19172,977559,1048576,70923,51845,0.728713,0.84307,0.998187,0.729679,0.981627,0.7308,0.8261,0.7755,0.8242,23,26,19

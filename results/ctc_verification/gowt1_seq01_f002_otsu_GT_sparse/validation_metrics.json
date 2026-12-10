@@ -1,0 +1,105 @@
+{
+  "verification_id": "416e497268",
+  "dataset": "Fluo-N2DH-GOWT1",
+  "sequence": "01",
+  "frame_index": 2,
+  "annotation_tier": "GT",
+  "segmentation_method": "otsu",
+  "input_files": {
+    "microscopy_frame": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-GOWT1\\01\\t002.tif",
+    "ground_truth_mask": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-GOWT1\\01_GT\\SEG\\man_seg002.tif"
+  },
+  "parameters": {
+    "preprocessing": {
+      "channel_index": 0,
+      "convert_rgb_to_luminance": false,
+      "background_method": "tophat",
+      "background_radius": 45,
+      "gaussian_sigma": 1.2,
+      "median_radius": 0,
+      "denoise_method": "none",
+      "normalization": "percentile",
+      "percentile_low": 0.5,
+      "percentile_high": 99.8,
+      "apply_clahe": false,
+      "clahe_clip_limit": 0.02
+    },
+    "segmentation": {
+      "method": "otsu",
+      "threshold_scale": 0.7,
+      "adaptive_block_size": 85,
+      "adaptive_offset": -0.015,
+      "opening_radius": 1,
+      "closing_radius": 1,
+      "min_object_area": 150,
+      "max_hole_area": 64,
+      "watershed_min_distance": 18,
+      "watershed_footprint_size": 5,
+      "clear_border": false
+    }
+  },
+  "validation_audit": {
+    "all_checks_passed": true,
+    "checks": [
+      {
+        "check": "spatial_dimensions_match",
+        "passed": true,
+        "detail": "All arrays verified as 2D 1024x1024 (H x W)."
+      },
+      {
+        "check": "dtypes_and_nonnegative_labels",
+        "passed": true,
+        "detail": "raw=uint8, gt=uint16, pred=int32, min_label>=0."
+      },
+      {
+        "check": "filename_frame_mapping",
+        "passed": true,
+        "detail": "Matched 't002.tif' <-> 'man_seg002.tif' (tier=GT)."
+      },
+      {
+        "check": "foreground_labels_present",
+        "passed": true,
+        "detail": "Background=0; GT instances=2 (min/max ID=1/2); Predicted instances=16."
+      }
+    ],
+    "warnings": [
+      "Partial gold-truth coverage alert: 'man_seg002.tif' contains 2 manually contoured GT instance(s) while the pipeline detected 16 candidate objects in the field of view. In real CTC datasets (such as Fluo-N2DH-GOWT1), 01_GT/SEG often annotates only selected cells; unannotated real cells appear as false positives in pixel-wise Dice/Precision. Compare against exhaustive 01_ST/SEG (Silver Truth) or official CTC SEG (instance-matched Jaccard)."
+    ],
+    "conventions": {
+      "background_label": 0,
+      "foreground_rule": "binary_mask = (label_map > 0)",
+      "gt_instance_count": 2,
+      "pred_instance_count": 16,
+      "metric_definitions": {
+        "IoU": "TP / (TP + FP + FN)",
+        "Dice": "2 * TP / (2 * TP + FP + FN)",
+        "Precision": "TP / (TP + FP)",
+        "Recall": "TP / (TP + FN)"
+      }
+    }
+  },
+  "binary_metrics": {
+    "tp_px": 0,
+    "fp_px": 38308,
+    "fn_px": 5255,
+    "tn_px": 1005013,
+    "total_px": 1048576,
+    "gt_foreground_px": 5255,
+    "pred_foreground_px": 38308,
+    "iou": 0.0,
+    "dice": 0.0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "pixel_accuracy": 0.958455
+  },
+  "instance_metrics": {
+    "object_precision": 0.0,
+    "object_recall": 0.0,
+    "object_f1": 0.0,
+    "mean_matched_iou": 0.0,
+    "gt_count": 2,
+    "pred_count": 16,
+    "matched_count": 0
+  },
+  "metric_scope_note": "binary_metrics and instance_metrics are computed directly from the binary/instance masks using standard pixel confusion matrix definitions \u2014 these are NOT official CTC DET/SEG/TRA scores."
+}

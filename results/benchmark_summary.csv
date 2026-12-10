@@ -1,0 +1,10 @@
+dataset,is_synthetic,frames,resolution,method,total_time_ms,detections,tracks,iou,dice,precision,recall,object_f1,mota,track_completeness
+Synthetic Fluorescence Vesicle/Nuclei Time-Lapse (Benchmark),True,20,256x256,otsu,954.62,208,11,0.9057,0.9505,0.9766,0.9258,0.9094,0.8739,0.875
+Synthetic Fluorescence Vesicle/Nuclei Time-Lapse (Benchmark),True,20,256x256,adaptive,904.22,208,11,0.8996,0.9472,0.9158,0.9808,0.9135,0.8739,0.875
+Synthetic Fluorescence Vesicle/Nuclei Time-Lapse (Benchmark),True,20,256x256,watershed,1038.12,209,11,0.9057,0.9505,0.9766,0.9258,0.9118,0.8782,0.8792
+CTC Fluo-N2DH-SIM+ (Seq 01),True,30,628x690,otsu,7345.56,1103,50,0.7173,0.8354,0.983,0.7263,0.9258,0.9309,0.9665
+CTC Fluo-N2DH-SIM+ (Seq 01),True,30,628x690,adaptive,8339.28,1262,59,0.6671,0.8003,0.9729,0.6798,0.7546,0.789,0.9702
+CTC Fluo-N2DH-SIM+ (Seq 01),True,30,628x690,watershed,9380.88,1161,52,0.717,0.8352,0.9832,0.7259,0.8624,0.8852,0.9538
+CTC Fluo-N2DH-GOWT1 (Seq 01),False,30,1024x1024,otsu,12132.89,487,24,0.5746,0.7298,0.9926,0.577,0.7145,0.6352,0.6612
+CTC Fluo-N2DH-GOWT1 (Seq 01),False,30,1024x1024,adaptive,15382.34,763,30,0.7215,0.8382,0.9853,0.7294,0.8142,0.6795,0.8893
+CTC Fluo-N2DH-GOWT1 (Seq 01),False,30,1024x1024,watershed,18907.42,599,40,0.5744,0.7297,0.9926,0.5769,0.6269,0.3963,0.5948

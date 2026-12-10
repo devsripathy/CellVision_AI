@@ -1,0 +1,2 @@
+dataset,sequence,frame_index,annotation_tier,method,tp_px,fp_px,fn_px,tn_px,total_px,gt_foreground_px,pred_foreground_px,iou,dice,precision,recall,pixel_accuracy,object_precision,object_recall,object_f1,mean_matched_iou,gt_count,pred_count,matched_count
+Fluo-N2DH-SIM+,01,0,GT,watershed,52569,418,15884,364449,433320,68453,52987,0.763297,0.865761,0.992111,0.767958,0.962379,0.8485,0.9333,0.8889,0.7532,30,33,28

@@ -1,0 +1,5 @@
+case,dataset,sequence,frame,tier,method,gt_instances,pred_instances,tp_px,fp_px,fn_px,iou,dice,precision,recall,object_f1,sparse_gt_warning
+sim_seq01_f000_otsu_GT,Fluo-N2DH-SIM+,01,0,GT,otsu,30,30,52569,418,15884,0.763297,0.865761,0.992111,0.767958,1.0,False
+sim_seq01_f000_watershed_GT,Fluo-N2DH-SIM+,01,0,GT,watershed,30,33,52569,418,15884,0.763297,0.865761,0.992111,0.767958,0.8889,False
+gowt1_seq01_f002_adaptive_ST,Fluo-N2DH-GOWT1,01,2,ST,adaptive,23,26,51751,94,19172,0.728713,0.84307,0.998187,0.729679,0.7755,False
+gowt1_seq01_f002_otsu_GT_sparse,Fluo-N2DH-GOWT1,01,2,GT,otsu,2,16,0,38308,5255,0.0,0.0,0.0,0.0,0.0,True

@@ -1,0 +1,103 @@
+{
+  "verification_id": "0068feba87",
+  "dataset": "Fluo-N2DH-SIM+",
+  "sequence": "01",
+  "frame_index": 0,
+  "annotation_tier": "GT",
+  "segmentation_method": "otsu",
+  "input_files": {
+    "microscopy_frame": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-SIM+\\01\\t000.tif",
+    "ground_truth_mask": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-SIM+\\01_GT\\SEG\\man_seg000.tif"
+  },
+  "parameters": {
+    "preprocessing": {
+      "channel_index": 0,
+      "convert_rgb_to_luminance": false,
+      "background_method": "tophat",
+      "background_radius": 35,
+      "gaussian_sigma": 1.2,
+      "median_radius": 0,
+      "denoise_method": "none",
+      "normalization": "percentile",
+      "percentile_low": 0.5,
+      "percentile_high": 99.8,
+      "apply_clahe": false,
+      "clahe_clip_limit": 0.02
+    },
+    "segmentation": {
+      "method": "otsu",
+      "threshold_scale": 0.85,
+      "adaptive_block_size": 75,
+      "adaptive_offset": -0.015,
+      "opening_radius": 1,
+      "closing_radius": 1,
+      "min_object_area": 120,
+      "max_hole_area": 64,
+      "watershed_min_distance": 18,
+      "watershed_footprint_size": 5,
+      "clear_border": false
+    }
+  },
+  "validation_audit": {
+    "all_checks_passed": true,
+    "checks": [
+      {
+        "check": "spatial_dimensions_match",
+        "passed": true,
+        "detail": "All arrays verified as 2D 690x628 (H x W)."
+      },
+      {
+        "check": "dtypes_and_nonnegative_labels",
+        "passed": true,
+        "detail": "raw=uint16, gt=uint16, pred=int32, min_label>=0."
+      },
+      {
+        "check": "filename_frame_mapping",
+        "passed": true,
+        "detail": "Matched 't000.tif' <-> 'man_seg000.tif' (tier=GT)."
+      },
+      {
+        "check": "foreground_labels_present",
+        "passed": true,
+        "detail": "Background=0; GT instances=30 (min/max ID=1/30); Predicted instances=30."
+      }
+    ],
+    "warnings": [],
+    "conventions": {
+      "background_label": 0,
+      "foreground_rule": "binary_mask = (label_map > 0)",
+      "gt_instance_count": 30,
+      "pred_instance_count": 30,
+      "metric_definitions": {
+        "IoU": "TP / (TP + FP + FN)",
+        "Dice": "2 * TP / (2 * TP + FP + FN)",
+        "Precision": "TP / (TP + FP)",
+        "Recall": "TP / (TP + FN)"
+      }
+    }
+  },
+  "binary_metrics": {
+    "tp_px": 52569,
+    "fp_px": 418,
+    "fn_px": 15884,
+    "tn_px": 364449,
+    "total_px": 433320,
+    "gt_foreground_px": 68453,
+    "pred_foreground_px": 52987,
+    "iou": 0.763297,
+    "dice": 0.865761,
+    "precision": 0.992111,
+    "recall": 0.767958,
+    "pixel_accuracy": 0.962379
+  },
+  "instance_metrics": {
+    "object_precision": 1.0,
+    "object_recall": 1.0,
+    "object_f1": 1.0,
+    "mean_matched_iou": 0.7614,
+    "gt_count": 30,
+    "pred_count": 30,
+    "matched_count": 30
+  },
+  "metric_scope_note": "binary_metrics and instance_metrics are computed directly from the binary/instance masks using standard pixel confusion matrix definitions \u2014 these are NOT official CTC DET/SEG/TRA scores."
+}

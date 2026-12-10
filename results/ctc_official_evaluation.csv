@@ -1,0 +1,7 @@
+evaluator,dataset,sequence,method,num_frames,detections,ctc_tracklets,format_valid,DET,SEG,TRA,OP_CSB,OP_CTB,AOGM,AOGM_0,AOGM_NS,AOGM_FN,AOGM_FP,AOGM_ED,AOGM_EA,AOGM_EC
+py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics),Fluo-N2DH-SIM+,01,otsu,65,2561,97,True,0.890602,0.693926,0.886238,0.792264,0.790082,3404.5,29926.5,10,258,222,5,349,24
+py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics),Fluo-N2DH-SIM+,01,adaptive,65,2977,147,True,0.832643,0.631172,0.831387,0.731908,0.73128,5046.0,29926.5,0,363,733,1,452,4
+py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics),Fluo-N2DH-SIM+,01,watershed,65,2644,104,True,0.865247,0.680033,0.862463,0.77264,0.771248,4116.0,29926.5,0,316,353,1,392,14
+py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics),Fluo-N2DH-GOWT1,01,otsu,92,1546,52,True,0.685471,0.401666,0.685729,0.543568,0.543698,7427.0,23632.5,0,635,123,0,636,0
+py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics),Fluo-N2DH-GOWT1,01,adaptive,92,2293,125,True,0.86137,0.500601,0.863683,0.680986,0.682142,3221.5,23632.5,0,238,473,0,245,1
+py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics),Fluo-N2DH-GOWT1,01,watershed,92,1765,140,True,0.664674,0.380037,0.665397,0.522356,0.522717,7907.5,23632.5,0,654,361,0,671,0

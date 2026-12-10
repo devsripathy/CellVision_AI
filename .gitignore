@@ -1,0 +1,40 @@
+# Python environments & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# External third-party datasets (DO NOT mirror Cell Tracking Challenge datasets)
+datasets/external/
+datasets/ctc/
+datasets/bbbc/
+results/ctc_verification/**/*.tif
+results/ctc_verification/**/*.png
+*.zip
+*.tar.gz
+
+# Runtime uploads & temporary session cache
+backend/storage/
+backend/uploads/
+*.tmp
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+*.tsbuildinfo

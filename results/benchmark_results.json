@@ -1,0 +1,524 @@
+[
+  {
+    "dataset_name": "Synthetic Fluorescence Vesicle/Nuclei Time-Lapse (Benchmark)",
+    "is_synthetic": true,
+    "dataset_dimensions": {
+      "num_frames": 20,
+      "num_channels": 1,
+      "height": 256,
+      "width": 256
+    },
+    "ground_truth_masks_available": true,
+    "ground_truth_tracks_available": true,
+    "preprocessing_params": {
+      "channel_index": 0,
+      "convert_rgb_to_luminance": false,
+      "background_method": "tophat",
+      "background_radius": 25,
+      "gaussian_sigma": 1.0,
+      "median_radius": 0,
+      "denoise_method": "none",
+      "normalization": "percentile",
+      "percentile_low": 0.5,
+      "percentile_high": 99.8,
+      "apply_clahe": false,
+      "clahe_clip_limit": 0.02
+    },
+    "segmentation_params": {
+      "method": "watershed",
+      "threshold_scale": 1.0,
+      "adaptive_block_size": 35,
+      "adaptive_offset": -0.02,
+      "opening_radius": 1,
+      "closing_radius": 1,
+      "min_object_area": 20,
+      "max_hole_area": 64,
+      "watershed_min_distance": 8,
+      "watershed_footprint_size": 5,
+      "clear_border": false
+    },
+    "tracking_params": {
+      "method": "trackpy",
+      "search_range_px": 25.0,
+      "memory_frames": 2,
+      "min_track_length": 2,
+      "pixel_size_um": null,
+      "frame_interval_s": null
+    },
+    "comparisons": [
+      {
+        "method": "otsu",
+        "preprocessing_time_ms": 241.78,
+        "segmentation_detection_time_ms": 677.62,
+        "tracking_time_ms": 35.22,
+        "total_pipeline_time_ms": 954.62,
+        "total_detections": 208,
+        "total_tracks": 11,
+        "semantic_metrics": {
+          "iou": 0.9057,
+          "dice": 0.9505,
+          "precision": 0.9766,
+          "recall": 0.9258,
+          "pixel_accuracy": 0.997,
+          "tp_px": 38061,
+          "fp_px": 913,
+          "fn_px": 3050
+        },
+        "instance_metrics": {
+          "object_precision": 0.975,
+          "object_recall": 0.853,
+          "object_f1": 0.9094,
+          "mean_matched_iou": 0.8737,
+          "mean_gt_count_per_frame": 11.9,
+          "mean_pred_count_per_frame": 10.4
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 238,
+          "matched_detections": 208,
+          "false_positives": 0,
+          "false_negatives": 30,
+          "id_switches": 0,
+          "precision": 1.0,
+          "recall": 0.8739,
+          "mota": 0.8739,
+          "mean_track_completeness": 0.875
+        }
+      },
+      {
+        "method": "adaptive",
+        "preprocessing_time_ms": 241.78,
+        "segmentation_detection_time_ms": 628.46,
+        "tracking_time_ms": 33.98,
+        "total_pipeline_time_ms": 904.22,
+        "total_detections": 208,
+        "total_tracks": 11,
+        "semantic_metrics": {
+          "iou": 0.8996,
+          "dice": 0.9472,
+          "precision": 0.9158,
+          "recall": 0.9808,
+          "pixel_accuracy": 0.9966,
+          "tp_px": 40321,
+          "fp_px": 3708,
+          "fn_px": 790
+        },
+        "instance_metrics": {
+          "object_precision": 0.9794,
+          "object_recall": 0.8568,
+          "object_f1": 0.9135,
+          "mean_matched_iou": 0.8599,
+          "mean_gt_count_per_frame": 11.9,
+          "mean_pred_count_per_frame": 10.4
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 238,
+          "matched_detections": 208,
+          "false_positives": 0,
+          "false_negatives": 30,
+          "id_switches": 0,
+          "precision": 1.0,
+          "recall": 0.8739,
+          "mota": 0.8739,
+          "mean_track_completeness": 0.875
+        }
+      },
+      {
+        "method": "watershed",
+        "preprocessing_time_ms": 241.78,
+        "segmentation_detection_time_ms": 760.39,
+        "tracking_time_ms": 35.94,
+        "total_pipeline_time_ms": 1038.12,
+        "total_detections": 209,
+        "total_tracks": 11,
+        "semantic_metrics": {
+          "iou": 0.9057,
+          "dice": 0.9505,
+          "precision": 0.9766,
+          "recall": 0.9258,
+          "pixel_accuracy": 0.997,
+          "tp_px": 38061,
+          "fp_px": 913,
+          "fn_px": 3050
+        },
+        "instance_metrics": {
+          "object_precision": 0.975,
+          "object_recall": 0.8572,
+          "object_f1": 0.9118,
+          "mean_matched_iou": 0.8754,
+          "mean_gt_count_per_frame": 11.9,
+          "mean_pred_count_per_frame": 10.45
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 238,
+          "matched_detections": 209,
+          "false_positives": 0,
+          "false_negatives": 29,
+          "id_switches": 0,
+          "precision": 1.0,
+          "recall": 0.8782,
+          "mota": 0.8782,
+          "mean_track_completeness": 0.8792
+        }
+      }
+    ],
+    "limitations": [
+      "Classical intensity thresholding assumes foreground fluorescence exceeds local background; low-SNR probes or severe out-of-focus blur degrade recall.",
+      "Watershed separation relies on Euclidean distance maxima (watershed_min_distance); elongated or irregularly lobed nuclei may over-split.",
+      "Nearest-neighbor and Crocker-Grier tracking do not explicitly model mitosis/division lineage trees (parent-daughter splitting)."
+    ]
+  },
+  {
+    "dataset_name": "CTC Fluo-N2DH-SIM+ (Seq 01)",
+    "is_synthetic": true,
+    "dataset_dimensions": {
+      "num_frames": 30,
+      "num_channels": 1,
+      "height": 690,
+      "width": 628
+    },
+    "ground_truth_masks_available": true,
+    "ground_truth_tracks_available": true,
+    "preprocessing_params": {
+      "channel_index": 0,
+      "convert_rgb_to_luminance": false,
+      "background_method": "tophat",
+      "background_radius": 40,
+      "gaussian_sigma": 1.2,
+      "median_radius": 0,
+      "denoise_method": "none",
+      "normalization": "percentile",
+      "percentile_low": 0.5,
+      "percentile_high": 99.8,
+      "apply_clahe": false,
+      "clahe_clip_limit": 0.02
+    },
+    "segmentation_params": {
+      "method": "watershed",
+      "threshold_scale": 0.85,
+      "adaptive_block_size": 75,
+      "adaptive_offset": -0.01,
+      "opening_radius": 1,
+      "closing_radius": 1,
+      "min_object_area": 120,
+      "max_hole_area": 64,
+      "watershed_min_distance": 18,
+      "watershed_footprint_size": 5,
+      "clear_border": false
+    },
+    "tracking_params": {
+      "method": "trackpy",
+      "search_range_px": 35.0,
+      "memory_frames": 2,
+      "min_track_length": 2,
+      "pixel_size_um": 0.125,
+      "frame_interval_s": 1740.0
+    },
+    "comparisons": [
+      {
+        "method": "otsu",
+        "preprocessing_time_ms": 2817.93,
+        "segmentation_detection_time_ms": 4338.09,
+        "tracking_time_ms": 189.53,
+        "total_pipeline_time_ms": 7345.56,
+        "total_detections": 1103,
+        "total_tracks": 50,
+        "semantic_metrics": {
+          "iou": 0.7173,
+          "dice": 0.8354,
+          "precision": 0.983,
+          "recall": 0.7263,
+          "pixel_accuracy": 0.9528,
+          "tp_px": 1558052,
+          "fp_px": 26937,
+          "fn_px": 587046
+        },
+        "instance_metrics": {
+          "object_precision": 0.9132,
+          "object_recall": 0.9393,
+          "object_f1": 0.9258,
+          "mean_matched_iou": 0.7246,
+          "mean_gt_count_per_frame": 35.7,
+          "mean_pred_count_per_frame": 36.77
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 1071,
+          "matched_detections": 1058,
+          "false_positives": 44,
+          "false_negatives": 13,
+          "id_switches": 17,
+          "precision": 0.9601,
+          "recall": 0.9879,
+          "mota": 0.9309,
+          "mean_track_completeness": 0.9665
+        }
+      },
+      {
+        "method": "adaptive",
+        "preprocessing_time_ms": 2817.93,
+        "segmentation_detection_time_ms": 5348.48,
+        "tracking_time_ms": 172.86,
+        "total_pipeline_time_ms": 8339.28,
+        "total_detections": 1262,
+        "total_tracks": 59,
+        "semantic_metrics": {
+          "iou": 0.6671,
+          "dice": 0.8003,
+          "precision": 0.9729,
+          "recall": 0.6798,
+          "pixel_accuracy": 0.944,
+          "tp_px": 1458145,
+          "fp_px": 40545,
+          "fn_px": 686953
+        },
+        "instance_metrics": {
+          "object_precision": 0.6986,
+          "object_recall": 0.8224,
+          "object_f1": 0.7546,
+          "mean_matched_iou": 0.7001,
+          "mean_gt_count_per_frame": 35.7,
+          "mean_pred_count_per_frame": 42.07
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 1071,
+          "matched_detections": 1056,
+          "false_positives": 199,
+          "false_negatives": 15,
+          "id_switches": 12,
+          "precision": 0.8414,
+          "recall": 0.986,
+          "mota": 0.789,
+          "mean_track_completeness": 0.9702
+        }
+      },
+      {
+        "method": "watershed",
+        "preprocessing_time_ms": 2817.93,
+        "segmentation_detection_time_ms": 6404.25,
+        "tracking_time_ms": 158.7,
+        "total_pipeline_time_ms": 9380.88,
+        "total_detections": 1161,
+        "total_tracks": 52,
+        "semantic_metrics": {
+          "iou": 0.717,
+          "dice": 0.8352,
+          "precision": 0.9832,
+          "recall": 0.7259,
+          "pixel_accuracy": 0.9527,
+          "tp_px": 1557119,
+          "fp_px": 26573,
+          "fn_px": 587979
+        },
+        "instance_metrics": {
+          "object_precision": 0.8306,
+          "object_recall": 0.8987,
+          "object_f1": 0.8624,
+          "mean_matched_iou": 0.723,
+          "mean_gt_count_per_frame": 35.7,
+          "mean_pred_count_per_frame": 38.7
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 1071,
+          "matched_detections": 1063,
+          "false_positives": 96,
+          "false_negatives": 8,
+          "id_switches": 19,
+          "precision": 0.9172,
+          "recall": 0.9925,
+          "mota": 0.8852,
+          "mean_track_completeness": 0.9538
+        }
+      }
+    ],
+    "limitations": [
+      "Classical intensity thresholding assumes foreground fluorescence exceeds local background; low-SNR probes or severe out-of-focus blur degrade recall.",
+      "Watershed separation relies on Euclidean distance maxima (watershed_min_distance); elongated or irregularly lobed nuclei may over-split.",
+      "Nearest-neighbor and Crocker-Grier tracking do not explicitly model mitosis/division lineage trees (parent-daughter splitting)."
+    ]
+  },
+  {
+    "dataset_name": "CTC Fluo-N2DH-GOWT1 (Seq 01)",
+    "is_synthetic": false,
+    "dataset_dimensions": {
+      "num_frames": 30,
+      "num_channels": 1,
+      "height": 1024,
+      "width": 1024
+    },
+    "ground_truth_masks_available": true,
+    "ground_truth_tracks_available": true,
+    "preprocessing_params": {
+      "channel_index": 0,
+      "convert_rgb_to_luminance": false,
+      "background_method": "tophat",
+      "background_radius": 55,
+      "gaussian_sigma": 1.5,
+      "median_radius": 0,
+      "denoise_method": "none",
+      "normalization": "percentile",
+      "percentile_low": 0.5,
+      "percentile_high": 99.8,
+      "apply_clahe": false,
+      "clahe_clip_limit": 0.02
+    },
+    "segmentation_params": {
+      "method": "watershed",
+      "threshold_scale": 0.65,
+      "adaptive_block_size": 85,
+      "adaptive_offset": -0.015,
+      "opening_radius": 1,
+      "closing_radius": 1,
+      "min_object_area": 180,
+      "max_hole_area": 64,
+      "watershed_min_distance": 20,
+      "watershed_footprint_size": 5,
+      "clear_border": false
+    },
+    "tracking_params": {
+      "method": "trackpy",
+      "search_range_px": 40.0,
+      "memory_frames": 2,
+      "min_track_length": 2,
+      "pixel_size_um": 0.24,
+      "frame_interval_s": 300.0
+    },
+    "comparisons": [
+      {
+        "method": "otsu",
+        "preprocessing_time_ms": 7838.12,
+        "segmentation_detection_time_ms": 4223.48,
+        "tracking_time_ms": 71.3,
+        "total_pipeline_time_ms": 12132.89,
+        "total_detections": 487,
+        "total_tracks": 24,
+        "semantic_metrics": {
+          "iou": 0.5746,
+          "dice": 0.7298,
+          "precision": 0.9926,
+          "recall": 0.577,
+          "pixel_accuracy": 0.9709,
+          "tp_px": 1234627,
+          "fp_px": 9190,
+          "fn_px": 904977
+        },
+        "instance_metrics": {
+          "object_precision": 0.8722,
+          "object_recall": 0.6058,
+          "object_f1": 0.7145,
+          "mean_matched_iou": 0.841,
+          "mean_gt_count_per_frame": 23.3,
+          "mean_pred_count_per_frame": 16.23
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 699,
+          "matched_detections": 465,
+          "false_positives": 16,
+          "false_negatives": 234,
+          "id_switches": 5,
+          "precision": 0.9667,
+          "recall": 0.6652,
+          "mota": 0.6352,
+          "mean_track_completeness": 0.6612
+        }
+      },
+      {
+        "method": "adaptive",
+        "preprocessing_time_ms": 7838.12,
+        "segmentation_detection_time_ms": 7438.4,
+        "tracking_time_ms": 105.83,
+        "total_pipeline_time_ms": 15382.34,
+        "total_detections": 763,
+        "total_tracks": 30,
+        "semantic_metrics": {
+          "iou": 0.7215,
+          "dice": 0.8382,
+          "precision": 0.9853,
+          "recall": 0.7294,
+          "pixel_accuracy": 0.9809,
+          "tp_px": 1560567,
+          "fp_px": 23240,
+          "fn_px": 579037
+        },
+        "instance_metrics": {
+          "object_precision": 0.781,
+          "object_recall": 0.851,
+          "object_f1": 0.8142,
+          "mean_matched_iou": 0.8241,
+          "mean_gt_count_per_frame": 23.3,
+          "mean_pred_count_per_frame": 25.43
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 699,
+          "matched_detections": 618,
+          "false_positives": 141,
+          "false_negatives": 81,
+          "id_switches": 2,
+          "precision": 0.8142,
+          "recall": 0.8841,
+          "mota": 0.6795,
+          "mean_track_completeness": 0.8893
+        }
+      },
+      {
+        "method": "watershed",
+        "preprocessing_time_ms": 7838.12,
+        "segmentation_detection_time_ms": 10977.13,
+        "tracking_time_ms": 92.17,
+        "total_pipeline_time_ms": 18907.42,
+        "total_detections": 599,
+        "total_tracks": 40,
+        "semantic_metrics": {
+          "iou": 0.5744,
+          "dice": 0.7297,
+          "precision": 0.9926,
+          "recall": 0.5769,
+          "pixel_accuracy": 0.9709,
+          "tp_px": 1234301,
+          "fp_px": 9190,
+          "fn_px": 905303
+        },
+        "instance_metrics": {
+          "object_precision": 0.6847,
+          "object_recall": 0.5798,
+          "object_f1": 0.6269,
+          "mean_matched_iou": 0.7872,
+          "mean_gt_count_per_frame": 23.3,
+          "mean_pred_count_per_frame": 19.97
+        },
+        "tracking_metrics": {
+          "ground_truth_available": true,
+          "distance_threshold_px": 15.0,
+          "total_gt_detections": 699,
+          "matched_detections": 443,
+          "false_positives": 148,
+          "false_negatives": 256,
+          "id_switches": 18,
+          "precision": 0.7496,
+          "recall": 0.6338,
+          "mota": 0.3963,
+          "mean_track_completeness": 0.5948
+        }
+      }
+    ],
+    "limitations": [
+      "Classical intensity thresholding assumes foreground fluorescence exceeds local background; low-SNR probes or severe out-of-focus blur degrade recall.",
+      "Watershed separation relies on Euclidean distance maxima (watershed_min_distance); elongated or irregularly lobed nuclei may over-split.",
+      "Nearest-neighbor and Crocker-Grier tracking do not explicitly model mitosis/division lineage trees (parent-daughter splitting)."
+    ]
+  }
+]

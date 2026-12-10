@@ -1,0 +1,170 @@
+[
+  {
+    "evaluator": "py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics)",
+    "dataset": "Fluo-N2DH-SIM+",
+    "sequence": "01",
+    "method": "otsu",
+    "gt_directory": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-SIM+\\01_GT",
+    "format_valid": true,
+    "pipeline_stats": {
+      "num_frames": 65,
+      "num_detections": 2561,
+      "num_ctc_tracklets": 97
+    },
+    "official_ctc_metrics": {
+      "DET": 0.890602,
+      "SEG": 0.693926,
+      "TRA": 0.886238,
+      "OP_CSB": 0.792264,
+      "OP_CTB": 0.790082,
+      "AOGM": 3404.5,
+      "AOGM_0": 29926.5,
+      "AOGM_NS": 10,
+      "AOGM_FN": 258,
+      "AOGM_FP": 222,
+      "AOGM_ED": 5,
+      "AOGM_EA": 349,
+      "AOGM_EC": 24
+    }
+  },
+  {
+    "evaluator": "py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics)",
+    "dataset": "Fluo-N2DH-SIM+",
+    "sequence": "01",
+    "method": "adaptive",
+    "gt_directory": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-SIM+\\01_GT",
+    "format_valid": true,
+    "pipeline_stats": {
+      "num_frames": 65,
+      "num_detections": 2977,
+      "num_ctc_tracklets": 147
+    },
+    "official_ctc_metrics": {
+      "DET": 0.832643,
+      "SEG": 0.631172,
+      "TRA": 0.831387,
+      "OP_CSB": 0.731908,
+      "OP_CTB": 0.73128,
+      "AOGM": 5046.0,
+      "AOGM_0": 29926.5,
+      "AOGM_NS": 0,
+      "AOGM_FN": 363,
+      "AOGM_FP": 733,
+      "AOGM_ED": 1,
+      "AOGM_EA": 452,
+      "AOGM_EC": 4
+    }
+  },
+  {
+    "evaluator": "py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics)",
+    "dataset": "Fluo-N2DH-SIM+",
+    "sequence": "01",
+    "method": "watershed",
+    "gt_directory": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-SIM+\\01_GT",
+    "format_valid": true,
+    "pipeline_stats": {
+      "num_frames": 65,
+      "num_detections": 2644,
+      "num_ctc_tracklets": 104
+    },
+    "official_ctc_metrics": {
+      "DET": 0.865247,
+      "SEG": 0.680033,
+      "TRA": 0.862463,
+      "OP_CSB": 0.77264,
+      "OP_CTB": 0.771248,
+      "AOGM": 4116.0,
+      "AOGM_0": 29926.5,
+      "AOGM_NS": 0,
+      "AOGM_FN": 316,
+      "AOGM_FP": 353,
+      "AOGM_ED": 1,
+      "AOGM_EA": 392,
+      "AOGM_EC": 14
+    }
+  },
+  {
+    "evaluator": "py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics)",
+    "dataset": "Fluo-N2DH-GOWT1",
+    "sequence": "01",
+    "method": "otsu",
+    "gt_directory": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-GOWT1\\01_GT",
+    "format_valid": true,
+    "pipeline_stats": {
+      "num_frames": 92,
+      "num_detections": 1546,
+      "num_ctc_tracklets": 52
+    },
+    "official_ctc_metrics": {
+      "DET": 0.685471,
+      "SEG": 0.401666,
+      "TRA": 0.685729,
+      "OP_CSB": 0.543568,
+      "OP_CTB": 0.543698,
+      "AOGM": 7427.0,
+      "AOGM_0": 23632.5,
+      "AOGM_NS": 0,
+      "AOGM_FN": 635,
+      "AOGM_FP": 123,
+      "AOGM_ED": 0,
+      "AOGM_EA": 636,
+      "AOGM_EC": 0
+    }
+  },
+  {
+    "evaluator": "py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics)",
+    "dataset": "Fluo-N2DH-GOWT1",
+    "sequence": "01",
+    "method": "adaptive",
+    "gt_directory": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-GOWT1\\01_GT",
+    "format_valid": true,
+    "pipeline_stats": {
+      "num_frames": 92,
+      "num_detections": 2293,
+      "num_ctc_tracklets": 125
+    },
+    "official_ctc_metrics": {
+      "DET": 0.86137,
+      "SEG": 0.500601,
+      "TRA": 0.863683,
+      "OP_CSB": 0.680986,
+      "OP_CTB": 0.682142,
+      "AOGM": 3221.5,
+      "AOGM_0": 23632.5,
+      "AOGM_NS": 0,
+      "AOGM_FN": 238,
+      "AOGM_FP": 473,
+      "AOGM_ED": 0,
+      "AOGM_EA": 245,
+      "AOGM_EC": 1
+    }
+  },
+  {
+    "evaluator": "py-ctcmetrics (official CellTrackingChallenge/py-ctcmetrics)",
+    "dataset": "Fluo-N2DH-GOWT1",
+    "sequence": "01",
+    "method": "watershed",
+    "gt_directory": "C:\\Users\\snipe\\OneDrive\\Documents\\Sripathy\\CELLVISION AI\\datasets\\external\\ctc\\Fluo-N2DH-GOWT1\\01_GT",
+    "format_valid": true,
+    "pipeline_stats": {
+      "num_frames": 92,
+      "num_detections": 1765,
+      "num_ctc_tracklets": 140
+    },
+    "official_ctc_metrics": {
+      "DET": 0.664674,
+      "SEG": 0.380037,
+      "TRA": 0.665397,
+      "OP_CSB": 0.522356,
+      "OP_CTB": 0.522717,
+      "AOGM": 7907.5,
+      "AOGM_0": 23632.5,
+      "AOGM_NS": 0,
+      "AOGM_FN": 654,
+      "AOGM_FP": 361,
+      "AOGM_ED": 0,
+      "AOGM_EA": 671,
+      "AOGM_EC": 0
+    }
+  }
+]
